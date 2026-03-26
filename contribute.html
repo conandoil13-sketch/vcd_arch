@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contribute</title>
+  <meta name="description" content="익명 제보를 입력하는 CD Archive 기여 페이지">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-page="contribute">
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brandmark" href="./index.html">CD Archive</a>
+      <nav class="site-nav">
+        <a href="./index.html">탐색</a>
+        <a class="is-active" href="./contribute.html">기여</a>
+        <a href="./admin.html">관리자 보기</a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <section class="hero-minimal short">
+        <p class="eyebrow">Contributor</p>
+        <h1>새로운 규칙과 변화를 기록</h1>
+        <p class="lede narrow">제보는 별도 페이지에서 받도록 분리했습니다. 이후 Firebase로 바꾸면 이 폼이 바로 입력 파이프라인이 됩니다.</p>
+      </section>
+
+      <section class="grid two-up">
+        <form id="contributionForm" class="panel form-panel">
+          <div class="section-head">
+            <div>
+              <p class="section-label">Anonymous input</p>
+              <h2>한 줄 제보 남기기</h2>
+            </div>
+          </div>
+          <label for="professorSelect">교수 선택</label>
+          <select id="professorSelect" name="professorSelect"></select>
+
+          <label for="contributionType">제보 유형</label>
+          <select id="contributionType" name="contributionType">
+            <option value="survival">생존 팁</option>
+            <option value="strategy">전략 정보</option>
+            <option value="archive">레퍼런스/자료</option>
+          </select>
+
+          <label for="contributionText">내용</label>
+          <textarea id="contributionText" name="contributionText" rows="7" placeholder="예: 올해부터 출결 앱 QR 체크인을 사용하며 5분 이후 결석 처리됨"></textarea>
+
+          <div class="grid two-up">
+            <label for="suggestedDifficulty">
+              <span>감자지수 제안</span>
+              <input id="suggestedDifficulty" name="suggestedDifficulty" type="text" placeholder="예: 3.5 / 5">
+            </label>
+
+            <label for="suggestedWorkload">
+              <span>과제량 체감 제안</span>
+              <select id="suggestedWorkload" name="suggestedWorkload">
+                <option value="">선택 안 함</option>
+                <option value="하">하</option>
+                <option value="중하">중하</option>
+                <option value="중">중</option>
+                <option value="중상">중상</option>
+                <option value="상">상</option>
+              </select>
+            </label>
+          </div>
+
+          <button class="button-solid" type="submit">제보 저장</button>
+        </form>
+
+        <section class="panel">
+          <div class="section-head">
+            <div>
+              <p class="section-label">Recent</p>
+              <h2>최근 제보</h2>
+            </div>
+            <a class="ghost-link" href="./admin.html">관리자 화면에서 승인 상태 확인</a>
+          </div>
+          <ul id="recentContributions" class="feed-list"></ul>
+        </section>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <p class="section-label">Request</p>
+            <h2>찾는 교수 문서가 없나요?</h2>
+          </div>
+        </div>
+        <form id="requestForm" class="create-professor-form">
+          <label>
+            <span>교수명</span>
+            <input id="requestProfessorName" name="requestProfessorName" type="text" placeholder="예: 홍길동 교수">
+          </label>
+          <label>
+            <span>이유</span>
+            <input id="requestReason" name="requestReason" type="text" placeholder="예: 이번 학기 수강생이 많고 정보가 전혀 없음">
+          </label>
+          <label>
+            <span>감자지수 제안</span>
+            <input id="requestDifficulty" name="requestDifficulty" type="text" placeholder="예: 3.0 / 5">
+          </label>
+          <label>
+            <span>과제량 체감 제안</span>
+            <select id="requestWorkload" name="requestWorkload">
+              <option value="">선택 안 함</option>
+              <option value="중하">중하</option>
+              <option value="중">중</option>
+              <option value="중상">중상</option>
+              <option value="상">상</option>
+            </select>
+          </label>
+          <button class="button-solid" type="submit">문서 요청 보내기</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./shared.js"></script>
+  <script src="./data-source.js"></script>
+  <script src="./contribute.js"></script>
+</body>
+</html>

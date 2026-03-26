@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Professor Playbook</title>
+  <meta name="description" content="교수 상세 아카이브와 전략 정보를 보여주는 페이지">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body data-page="professor">
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brandmark" href="./index.html">CD Archive</a>
+      <nav class="site-nav">
+        <a href="./index.html">탐색</a>
+        <a href="./contribute.html">기여</a>
+        <a href="./admin.html">관리자 보기</a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <section class="detail-hero panel">
+        <div>
+          <p class="section-label">Playbook</p>
+          <h1 id="profileName">교수 상세</h1>
+          <p id="profileMeta" class="lede narrow"></p>
+        </div>
+        <div class="hero-meta">
+          <div class="metric">
+            <div class="metric-label">
+              <span>감자지수</span>
+              <span class="help-wrap">
+                <button class="help-chip" type="button" aria-label="감자지수 설명">?</button>
+                <span class="help-tooltip">높을수록 교수님이 학생을 그냥 감자 정도로 봅니다.</span>
+              </span>
+            </div>
+            <strong id="profileDifficulty"></strong>
+          </div>
+          <div class="metric">
+            <span>과제량 체감</span>
+            <strong id="profileWorkload"></strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid sidebar-layout">
+        <aside class="panel side-note">
+          <p class="section-label">Quick tip</p>
+          <p id="profileQuickTip"></p>
+          <div class="mini-actions">
+            <a class="button-line" href="./contribute.html">새 정보 제보하기</a>
+            <a class="button-line" href="./index.html">목록으로 돌아가기</a>
+          </div>
+        </aside>
+
+        <div class="stack">
+          <section class="panel">
+            <div class="section-head">
+              <div>
+                <p class="section-label">Survival</p>
+                <h2>첫 주에 필요한 정보</h2>
+              </div>
+            </div>
+            <div id="survivalContent" class="detail-grid"></div>
+          </section>
+
+          <section class="panel">
+            <div class="section-head">
+              <div>
+                <p class="section-label">Strategy</p>
+                <h2>학기 중 전략 포인트</h2>
+              </div>
+            </div>
+            <div id="strategyContent" class="detail-grid"></div>
+          </section>
+
+          <section class="panel">
+            <div class="section-head">
+              <div>
+                <p class="section-label">Archive</p>
+                <h2>레퍼런스와 반복 언어</h2>
+              </div>
+            </div>
+            <div class="grid archive-detail-layout">
+              <div id="archiveContent" class="detail-grid single-column"></div>
+              <div class="keyword-panel">
+                <canvas id="keywordCanvas" width="360" height="240" aria-label="키워드 시각화"></canvas>
+                <p class="caption">현재는 정적 캔버스 기반 시각화이며, 이후 p5.js 인터랙션으로 확장할 수 있습니다.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./shared.js"></script>
+  <script src="./data-source.js"></script>
+  <script src="./professor.js"></script>
+</body>
+
+</html>

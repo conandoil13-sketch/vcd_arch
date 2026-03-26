@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Preview</title>
+  <meta name="description" content="관리자 테스트용 제보 검토 화면">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-page="admin">
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brandmark" href="./index.html">CD Archive</a>
+      <nav class="site-nav">
+        <a href="./index.html">탐색</a>
+        <a href="./contribute.html">기여</a>
+        <a class="is-active" href="./admin.html">관리자 보기</a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <section class="hero-minimal short">
+        <p class="eyebrow">Admin preview</p>
+        <h1>관리자에게는 이렇게 보입니다</h1>
+        <p class="lede narrow">대기 중인 제보는 모달로만 참고하고, 문서 수정은 오른쪽 편집기에서 직접 텍스트로 진행합니다. 승인이나 반려를 하면 큐에서 제거되지만 내용은 자동 반영되지 않습니다.</p>
+      </section>
+
+      <section class="grid three-up">
+        <article class="panel admin-stat">
+          <p class="section-label">Pending</p>
+          <strong id="pendingCount">0</strong>
+          <span>검토 대기 제보</span>
+        </article>
+        <article class="panel admin-stat">
+          <p class="section-label">Approved</p>
+          <strong id="approvedCount">0</strong>
+          <span>승인된 항목</span>
+        </article>
+        <article class="panel admin-stat">
+          <p class="section-label">Trust</p>
+          <strong id="trustAverage">0%</strong>
+          <span>평균 신뢰도</span>
+        </article>
+        <article class="panel admin-stat">
+          <p class="section-label">Structured</p>
+          <strong id="structuredCount">0</strong>
+          <span>처리 완료 제보</span>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <p class="section-label">New document</p>
+            <h2>새 교수 문서 만들기</h2>
+          </div>
+        </div>
+        <form id="newProfessorForm" class="create-professor-form">
+          <label>
+            <span>교수명</span>
+            <input id="newProfessorName" name="newProfessorName" type="text" placeholder="예: 홍길동 교수">
+          </label>
+          <label>
+            <span>문서 성격</span>
+            <input id="newProfessorFocus" name="newProfessorFocus" type="text" placeholder="예: 비주얼 리서치">
+          </label>
+          <label>
+            <span>초기 감자지수</span>
+            <input id="newProfessorDifficulty" name="newProfessorDifficulty" type="text" value="3.0 / 5" placeholder="예: 3.0 / 5">
+          </label>
+          <label>
+            <span>초기 과제량 체감</span>
+            <select id="newProfessorWorkload" name="newProfessorWorkload">
+              <option value="중">중</option>
+              <option value="중하">중하</option>
+              <option value="중상">중상</option>
+              <option value="상">상</option>
+            </select>
+          </label>
+          <label class="create-wide">
+            <span>초기 Quick tip</span>
+            <input id="newProfessorQuickTip" name="newProfessorQuickTip" type="text" placeholder="예: 발표보다 과정 설명을 더 중요하게 보는 편">
+          </label>
+          <button class="button-solid" type="submit">문서 생성</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <p class="section-label">Requests</p>
+            <h2>문서 요청 큐</h2>
+          </div>
+        </div>
+        <div id="requestQueue" class="admin-queue"></div>
+      </section>
+
+      <section class="grid admin-workspace">
+        <div class="stack">
+          <section class="panel">
+            <div class="section-head">
+              <div>
+                <p class="section-label">Moderation queue</p>
+                <h2>처리 대기 제보</h2>
+              </div>
+            </div>
+            <div id="adminQueue" class="admin-queue"></div>
+          </section>
+        </div>
+
+        <div class="stack">
+          <section class="panel">
+            <div class="section-head">
+              <div>
+                <p class="section-label">Editor</p>
+                <h2>문서 편집기</h2>
+              </div>
+            </div>
+            <div id="editorWorkspace" class="editor-workspace"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+      <div id="submissionModal" class="modal-shell" hidden>
+    <div class="modal-backdrop" data-close-modal="true"></div>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <div>
+          <p class="section-label">Submission</p>
+          <h2 id="modalTitle">제보 상세</h2>
+        </div>
+        <button class="button-line" type="button" data-close-modal="true">닫기</button>
+      </div>
+      <div id="modalContent" class="modal-content"></div>
+      <div class="modal-actions">
+        <button id="modalReject" class="button-line" type="button">반려</button>
+        <button id="modalApprove" class="button-solid" type="button">승인하고 큐에서 제거</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./shared.js"></script>
+  <script src="./data-source.js"></script>
+  <script src="./admin.js"></script>
+</body>
+</html>

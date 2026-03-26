@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CD Archive</title>
+  <meta name="description" content="디자인 수업 기록을 탐색하는 CD Archive 미니멀 프로토타입">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-page="home">
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brandmark" href="./index.html">CD Archive</a>
+      <nav class="site-nav">
+        <a class="is-active" href="./index.html">탐색</a>
+        <a href="./contribute.html">기여</a>
+        <a href="./admin.html">관리자 보기</a>
+      </nav>
+    </header>
+
+    <main class="page page-home">
+      <section class="hero-minimal">
+        <p class="eyebrow">Archive for studio survival</p>
+        <h1>수업의 분위기와 규칙을<br>차분하게 저장하는 곳</h1>
+        <p class="lede">
+          검색은 첫 화면에서, 자세한 전략은 상세 페이지에서, 제보는 별도 페이지에서 관리합니다.
+          화면마다 역할을 분리해 더 가볍고 명확한 사용 흐름으로 구성했습니다.
+        </p>
+      </section>
+
+      <section class="panel split-panel">
+        <div>
+          <p class="section-label">Search</p>
+          <h2>교수명 또는 과목명으로 탐색</h2>
+        </div>
+        <div class="search-field">
+          <input id="searchInput" type="search" placeholder="예: 김민수, 타이포그래피, 브랜딩">
+        </div>
+      </section>
+
+      <section class="grid two-up compact-stats">
+        <article class="panel stat-card">
+          <p class="section-label">Most viewed</p>
+          <strong>성적 부여 비율</strong>
+          <span>기말 직전 가장 많이 확인하는 항목</span>
+        </article>
+        <article class="panel stat-card">
+          <p class="section-label">This week</p>
+          <strong>정렬, 출처, 리듬</strong>
+          <span>이번 주 반복 언급 키워드</span>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <p class="section-label">Archives</p>
+            <h2>탐색 결과</h2>
+          </div>
+          <a class="ghost-link" href="./admin.html">관리자 화면에서 제보 상태 보기</a>
+        </div>
+        <div id="archiveList" class="archive-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./shared.js"></script>
+  <script src="./data-source.js"></script>
+  <script src="./home.js"></script>
+</body>
+</html>
